@@ -11,6 +11,7 @@ Hover over the heart on the likes page to see when a track has been favorited. U
 1. Code → Download ZIP, распакуйте архив.
 2. Откройте chrome://extensions и включите «Режим разработчика».
 3. «Загрузить распакованное расширение» → выберите распакованную папку.
+   
 en:
 1. Code → Download ZIP, unpack the archive.
 2. Open chrome://extensions and enable “Developer Mode”.
