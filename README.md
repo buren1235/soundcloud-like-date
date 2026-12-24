@@ -7,7 +7,7 @@
 en:
 Hover over the heart on the likes page to see when a track has been favorited. Unofficial extension.
 
-## Установка
+## Установка/Install
 ру:
 1. Code → Download ZIP, распакуйте архив.
 2. Откройте chrome://extensions и включите «Режим разработчика».
