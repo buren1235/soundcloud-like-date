@@ -3,6 +3,7 @@
 ру:
 Наведите курсор на сердечко на странице лайков, чтобы увидеть, когда трек добавлен в избранное.
 Неофициальное расширение.
+
 en:
 Hover over the heart on the likes page to see when a track has been favorited. Unofficial extension.
 
