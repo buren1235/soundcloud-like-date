@@ -1,14 +1,22 @@
 (() => {
-  const dates = new Map(); // путь трека -> дата лайка
+  const KEY = 'sc-like-dates';
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]').map(([page, list]) => [page, new Map(list)]); } catch {}
+  const pages = new Map(saved);
+  const save = () => {
+    try { localStorage.setItem(KEY, JSON.stringify([...pages].map(([page, map]) => [page, [...map]]))); } catch {}
+  }; // даты отдельно для каждой страницы
+  const datesFor = page => pages.get(page) || pages.set(page, new Map()).get(page); // путь трека -> дата лайка
 
-  function collect(text) {
+  function collect(text, page) {
     try {
       for (const item of JSON.parse(text).collection || []) {
         const media = item.track || item.playlist;
         if (item.created_at && media?.permalink_url) {
-          dates.set(new URL(media.permalink_url).pathname, item.created_at);
+          datesFor(page).set(new URL(media.permalink_url).pathname, item.created_at);
         }
       }
+      save();
     } catch {}
   }
 
@@ -18,8 +26,9 @@
   const open = XMLHttpRequest.prototype.open;
   XMLHttpRequest.prototype.open = function (method, url, ...rest) {
     if (isLikes(url)) {
+      const page = location.pathname;
       this.addEventListener('load', () => {
-        collect(this.responseType === 'json' ? JSON.stringify(this.response) : this.responseText);
+        collect(this.responseType === 'json' ? JSON.stringify(this.response) : this.responseText, page);
       });
     }
     return open.call(this, method, url, ...rest);
@@ -27,8 +36,9 @@
 
   const origFetch = window.fetch;
   window.fetch = async function (input, init) {
+    const page = location.pathname;
     const res = await origFetch.call(this, input, init);
-    if (isLikes(input?.url || input)) res.clone().text().then(collect);
+    if (isLikes(input?.url || input)) res.clone().text().then(text => collect(text, page));
     return res;
   };
 
@@ -37,7 +47,6 @@
   function checkPath() {
     if (location.pathname !== path) {
       path = location.pathname;
-      dates.clear();
       document.querySelectorAll('.sc-like-date').forEach(e => e.removeAttribute('title'));
     }
   }
@@ -55,7 +64,7 @@
   function paint() {
     if (!location.pathname.endsWith('/likes')) return;
     for (const link of document.querySelectorAll(SELECTOR)) {
-      const date = dates.get(link.pathname);
+      const date = datesFor(location.pathname).get(link.pathname);
       const heart = link.closest(CARD)?.querySelector('.sc-button-like');
       if (!date || !heart) continue;
       const text = 'В избранном с ' + new Date(date).toLocaleString('ru-RU', { dateStyle: 'medium', timeStyle: 'short' });
