@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Дата лайка для SoundCloud",
-  "version": "1.3",
+  "version": "1.4",
   "description": "Показывает, когда трек добавлен в избранное",
   "content_scripts": [
     {

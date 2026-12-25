@@ -68,7 +68,9 @@
       const heart = link.closest(CARD)?.querySelector('.sc-button-like');
       if (!date || !heart) continue;
       const text = 'В избранном с ' + new Date(date).toLocaleString('ru-RU', { dateStyle: 'medium', timeStyle: 'short' });
-      if (heart.title !== text) {
+      // Ставим один раз: дальше подсказку показывает сам сайт
+      if (heart.dataset.scDate !== text) {
+        heart.dataset.scDate = text;
         heart.title = text;
         heart.classList.add('sc-like-date');
       }
